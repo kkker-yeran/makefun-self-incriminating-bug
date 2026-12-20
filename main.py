@@ -14,14 +14,20 @@ from pathlib import Path
 MAX_CHARS = 200
 DEFAULT_OUTPUT = "/output/entry.txt"
 
-# The line is assembled from its beats: the deletion, the staging mix-up, the CAPTCHA confirm, and the plea.
-OPENING = '[BUG] I deleted the prod database thinking it was staging'
-BEATS = ['then typed its name to confirm thinking that was the CAPTCHA', 'requesting a rollback and witness protection']
+# The line is assembled from its beats: the deletion, the staging mix-up,
+# the CAPTCHA confirm, and the plea.
+OPENING = "[BUG] I deleted the prod database thinking it was staging"
+BEATS = [
+    "then typed its name to confirm thinking that was the CAPTCHA",
+    "requesting a rollback and witness protection",
+]
+# Cues the joke cannot lose in a future edit.
+REQUIRED_CUES = ("prod database", "staging", "CAPTCHA", "rollback")
 
 
 def build_entry() -> str:
     """Assemble the entry line from its component beats."""
-    return f"{OPENING}, { '; '.join(BEATS) }."
+    return f"{OPENING}, {'; '.join(BEATS)}."
 
 
 def validate(line: str) -> None:
@@ -37,7 +43,7 @@ def validate(line: str) -> None:
         raise ValueError("entry must be plain ASCII for safe judging")
     if line[-1] not in ".!?":
         raise ValueError("entry must end with sentence punctuation")
-    for cue in ['prod database', 'staging', 'CAPTCHA', 'rollback']:
+    for cue in REQUIRED_CUES:
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
     if ".." in line or ",," in line or " :" in line:
